@@ -720,9 +720,6 @@ callButton('voice', true);
 $('text').oninput = e => {
   $('emojis').hidden = true;   // start typing → emoji panel closes
   typedAt = Date.now();
-  ...rest stays the same
-$('text').oninput = e => {
-  typedAt = Date.now();
   // Tell the others you are typing right away
   if (S && Date.now() - lastKick > 2500) { lastKick = Date.now(); poll(true); }
   e.target.style.height = 'auto';
