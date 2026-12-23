@@ -88,11 +88,11 @@ function stop(){cancelAnimationFrame(raf);ro&&ro.disconnect();if(R){R.dispose();
 const LIST=[['ttt','⭕','3D Tic-Tac-Toe','Glowing board, quick duel'],['war','🚢','Warship Battle','Hunt the enemy fleet'],['cri','🏏','Cricket','One bowls, one bats. Live'],['snl','🐍','Snakes & Ladders','Roll, climb, slide'],['rev','⚫','Reversi','Flip discs, own the board'],['lud','🎲','Ludo','Race your pieces home'],['pen','⚽','Penalty Shootout','Aim, shoot, dive'],['chk','🏁','Checkers','Jump and crown kings'],['c4','🔴','Connect Four','Drop discs, link four']];
 const friend=()=>{const k=S&&S.sel;return k&&k.indexOf('g:')!==0?userOf(k)||null:null};
 let pickU=null;
-function invite(id,u,ov){fast();P={mode:'pvp',to:u.id,name:u.name,host:true,want:id,ov};g('gmenu').hidden=true;g('gback').hidden=false;say('Invite sent to '+u.name+'. Waiting for them to accept…');btns([['🤖 Play bot instead',()=>{tx({t:'x'});playBot(id,ov)}],['Cancel',back]]);tx({t:'inv',g:id,ov})}
-function chooseOv(u){g('gmenu').hidden=true;g('gback').hidden=false;say('How many overs each?');btns([1,2,3,5].map(n=>[n+(n>1?' overs':' over'),()=>invite('cri',u,n)]).concat([['← Back',menu]]))}
+function invite(id,u,ov){fast();P={mode:'pvp',to:u.id,name:u.name,host:true,want:id,ov};g$('gmenu').hidden=true;g$('gback').hidden=false;say('Invite sent to '+u.name+'. Waiting for them to accept…');btns([['🤖 Play bot instead',()=>{tx({t:'x'});playBot(id,ov)}],['Cancel',back]]);tx({t:'inv',g:id,ov})}
+function chooseOv(u){g$('gmenu').hidden=true;g$('gback').hidden=false;say('How many overs each?');btns([1,2,3,5].map(n=>[n+(n>1?' overs':' over'),()=>invite('cri',u,n)]).concat([['← Back',menu]]))}
 function menu(){stop();P=null;
                 {try{dc&&dc.close()}catch(e){}dc=null}
-                g('gtitle').textContent='GameArcade';g('gback').hidden=true;
+                g$('gtitle').textContent='Game Arcade';g$('gback').hidden=true;
   const m=g$('gmenu');m.hidden=false;m.textContent='';const f=friend(),u=f||(pickU&&users.find(x=>x.id==pickU.id))||null;
   const bar=document.createElement('div');bar.style.cssText='grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center';
   const t=document.createElement('b');t.textContent=u?'Playing with '+u.name:users.length?'Choose who to play with:':'Nobody else is in this room yet';bar.append(t);
@@ -102,7 +102,7 @@ function menu(){stop();P=null;
     const b=document.createElement('button');b.className='gb main';b.textContent='▶ Play';b.disabled=!u;b.onclick=()=>id=='cri'?chooseOv(u):invite(id,u);const bb=document.createElement('button');bb.className='gb';bb.textContent='🤖 Play bot';bb.onclick=()=>playBot(id,2);c.append(b,bb);m.append(c)});}
 const back=()=>{if(P&&P.mode=='pvp')tx({t:'x'});menu()};
 async function launch(id,p){
-  P=p;cid=id;g('gmenu').hidden=true;g('gback').hidden=false;g$('gtitle').textContent=LIST.find(x=>x[0]==id)[2];say('Loading 3D…');btns([]);
+  P=p;cid=id;g$('gmenu').hidden=true;g$('gback').hidden=false;g$('gtitle').textContent=LIST.find(x=>x[0]==id)[2];say('Loading 3D…');btns([]);
   try{await three()}catch(e){say(e.message);btns([['Back',back]]);return}
   if(R){cancelAnimationFrame(raf);ro&&ro.disconnect();R.dispose();R.domElement.remove();R=null}
   initR();say('');cur=GAMES[id]();size();
