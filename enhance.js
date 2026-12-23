@@ -52,7 +52,7 @@ themeBtn.onclick = e => {
   e.stopPropagation();
   if (panel) { panel.remove(); panel = null; return; }
   panel = el('div'); panel.id = 'th';
-  THEMES.forEach((t, i) => { const b = el('button'); b.style.background = `linear-gradient(135deg,t[0],{t[1]})`; b.setAttribute('aria-label', 'Theme ' + (i + 1)); b.onclick = () => { theme(i); store(S && S.sel ? 'hb_col:' + S.sel : 'hb_theme', i); }; panel.append(b); });
+  THEMES.forEach((t, i) => { const b = el('button'); b.style.background = `linear-gradient(135deg,${t[0]},${t[1]})`; b.setAttribute('aria-label', 'Theme ' + (i + 1)); b.onclick = () => { theme(i); store(S && S.sel ? 'hb_col:' + S.sel : 'hb_theme', i); }; panel.append(b); });
   panel.prepend(el('small', '', 'Colour'));
   wallChoices(panel);
   document.body.append(panel);
@@ -335,7 +335,7 @@ function explode() {
     p.style.cssText = `position:fixed;left:50%;top:50%;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:27;background:${NEON[i % 5]};box-shadow:0 0 12px ${NEON[i % 5]}`;
     document.body.append(p);
     if (!p.animate) { p.remove(); continue; }
-    p.animate([{ transform: 'translate(0,0) scale(1.4)', opacity: 1 }, { transform: `translate(Math.cos(a)*dvmax,{Math.sin(a) * d}vmax) scale(.2)`, opacity: 0 }],
+    p.animate([{ transform: 'translate(0,0) scale(1.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}vmax,${Math.sin(a) * d}vmax) scale(.2)`, opacity: 0 }],
       { duration: 900, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).onfinish = () => p.remove();
   }
 }
@@ -511,7 +511,7 @@ log.addEventListener('load', () => { if (stick) log.scrollTop = log.scrollHeight
 jump.onclick = () => { stick = true; log.scrollTop = log.scrollHeight; counter(); };
 
 /* ---------- chat wallpaper (only on your own device) ---------- */
-const tintBg = (a, b) => `linear-gradient(160deg,a55,{b}55)`;
+const tintBg = (a, b) => `linear-gradient(160deg,${a}55,${b}55)`;
 const WALLS = ['', tintBg('#ff9a62', '#d6408f'), tintBg('#22c1ff', '#3b5bff'), tintBg('#4dd68a', '#0f766e'), tintBg('#3a1c71', '#0b1026'),
   'radial-gradient(#ffd34d66 2px,transparent 3px),radial-gradient(#8a6dff55 2px,transparent 3px)',
   tintBg('#f9d423', '#ff4e50'), tintBg('#fbc2eb', '#a18cd1'), tintBg('#00c9a7', '#845ec2'),
@@ -1060,7 +1060,7 @@ css.textContent += `#log{display:flex;flex-direction:column}#log::before{content
 window.visualViewport?.addEventListener('resize', () => {
   const v = visualViewport;
   q('chat').style.cssText = innerHeight - v.height > 120
-    ? `position:fixed;top:v.offsetToppx;left:0;right:0;height:{v.height}px;min-height:0;max-height:none;margin:0 auto;z-index:5` : '';
+    ? `position:fixed;top:${v.offsetTop}px;left:0;right:0;height:${v.height}px;min-height:0;max-height:none;margin:0 auto;z-index:5` : '';
   settle();
 });
 
