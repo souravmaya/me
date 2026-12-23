@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
@@ -844,7 +844,7 @@ $('enter').onclick = () => {
   join({ name, code, id: random(24), last: 0, chats: {}, unread: {}, names: {}, sel: null, mail: MAIL, mode: PRIV }, extra, true);
 };
 $('send').onclick = send;
-$('more').onclick = () => ('extra').hidden=!('extra').hidden;
+$('more').onclick = () => $('extra').hidden = !$('extra').hidden;
 $('back').onclick = () => { opened = false; $('chat').classList.remove('open'); };
 $('clip').onclick = () => $('pick').click();
 $('pick').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) attach(f); };
@@ -866,7 +866,7 @@ EMOJIS.forEach(e => {
   };
   $('emojis').append(b);
 });
-$('smile').onclick = () => ('emojis').hidden=!('emojis').hidden;
+$('smile').onclick = () => $('emojis').hidden = !$('emojis').hidden;
 
 // Call buttons: the invite link goes to the open chat (one person or a group)
 function callButton(id, voice) {
